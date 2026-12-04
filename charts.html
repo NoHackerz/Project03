@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charts | Art and AI Survey</title>
+  <!-- Loads two fonts from Google Fonts: Libre Baskerville (headings) and Source Serif 4 (body text) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap">
+  <!-- This same stylesheet is used by all four pages. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>AI and Art Student Survey</h1>
+
+  <!-- Keep this navigation menu on every page. -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="analysis.html">Data &amp; Analysis</a>
+    <a href="charts.html" class="active">Charts</a>
+    <a href="results.html">Results &amp; Conclusions</a>
+  </nav>
+
+  <main>
+    <h2>Charts from Project 02</h2>
+    <p style="font-family: 'Libre Baskerville', sans-serif;">Below is three charts from my Project 02 Excel workbook, rebuilt with
+      Chart.js. The chart values are entered manually in the JavaScript code.
+      To see the exact numbers, hover over the chart pieces!</p>
+
+    <!-- Load the Chart.js library before creating any charts. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+      // Chart colors: dark teal, light teal, and a pink accent, to match the website theme.
+      // They are defined once here and used by all three charts below.
+      const darkTeal  = '#2F6F73';
+      const lightTeal = '#A3C4C6';
+      const pink      = '#E58FA5';
+    </script>
+
+    <div class="chart-box">
+      <h3>Graph 1: Do You Like AI?</h3>
+      <p>Ratings from 1 (dislike) to 3 (like): number of respondents.</p>
+
+      <canvas width="500" height="240" id="likeChart" role="img" aria-label="Pie chart: 7 respondents dislike AI, 9 are neutral, and 3 like AI.">Pie chart: 7 respondents dislike AI, 9 are neutral, and 3 like AI.</canvas>
+
+      <script>
+        // Chart 1: Pie chart. Labels and data must be in the same order.
+        new Chart(document.getElementById('likeChart'), {
+          type: 'pie',
+          data: {
+            labels: ['Dislike (1)', 'Neutral (2)', 'Like (3)'],
+            datasets: [{
+              label: 'Number of Responses',
+              data: [7, 9, 3],
+              backgroundColor: [darkTeal, lightTeal, pink]
+            }]
+          },
+          options: {
+            // Use the width and height specified in the canvas tag.
+            responsive: false,
+            plugins: {
+              title: { display: true, text: 'Do You Like AI? (1 = dislike, 3 = like)' },
+              legend: { position: 'bottom' }
+            }
+          }
+        });
+      </script>
+
+      <p>Almost half of respondents (9 of 19) were neutral about AI, 7 disliked it, and only 3 liked it.</p>
+    </div>
+
+    <div class="chart-box">
+      <h3>Graph 2: The Most Important Factor in Art</h3>
+      <p>What respondents think matters most in art: number of respondents.</p>
+
+      <canvas width="500" height="240" id="factorChart" role="img" aria-label="Horizontal bar chart: 8 chose self expression, 9 chose creation, 1 chose the product, and 1 chose other.">Horizontal bar chart: 8 chose self expression, 9 chose creation, 1 chose the product, and 1 chose other.</canvas>
+
+      <script>
+        // Chart 2: Horizontal bar chart. indexAxis: 'y' turns the bars sideways.
+        new Chart(document.getElementById('factorChart'), {
+          type: 'bar',
+          data: {
+            labels: ['Self Expression', 'Creation', 'The Product', 'Other'],
+            datasets: [{
+              label: 'Number of Responses',
+              data: [8, 9, 1, 1],
+              backgroundColor: pink
+            }]
+          },
+          options: {
+            // Use the width and height specified in the canvas tag.
+            responsive: false,
+            indexAxis: 'y',
+            plugins: {
+              title: { display: true, text: 'The Most Important Factor in Art' },
+              legend: { display: false }
+            },
+            scales: {
+              x: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: 'Number of Responses' } },
+              y: { title: { display: true, text: 'Answer' } }
+            }
+          }
+        });
+      </script>
+
+      <p>Nearly everyone chose the process of creating art (9) or self expression (8). Only 1 person chose the finished product.</p>
+    </div>
+
+    <div class="chart-box">
+      <h3>Graph 3: How Often Do You Use AI's Like ChatGPT?</h3>
+      <p>How often respondents use AI chatbots: number of respondents.</p>
+
+      <canvas width="500" height="240" id="usageChart" role="img" aria-label="Column chart: 5 use AI chatbots not at all, 5 semi-frequently, 3 sometimes, 5 frequently, and 1 not a lot.">Column chart: 5 use AI chatbots not at all, 5 semi-frequently, 3 sometimes, 5 frequently, and 1 not a lot.</canvas>
+
+      <script>
+        // Chart 3: Bar (column) chart using counts from the dataset.
+        new Chart(document.getElementById('usageChart'), {
+          type: 'bar',
+          data: {
+            labels: ['Not at all', 'Semi-Frequently', 'Sometimes', 'Frequently', 'Not a lot'],
+            datasets: [{
+              label: 'Number of Responses',
+              data: [5, 5, 3, 5, 1],
+              backgroundColor: darkTeal
+            }]
+          },
+          options: {
+            // Use the width and height specified in the canvas tag.
+            responsive: false,
+            plugins: {
+              title: { display: true, text: 'Do You Actively Use AIs Like ChatGPT?' },
+              legend: { display: false }
+            },
+            scales: {
+              x: { title: { display: true, text: 'How Often' } },
+              y: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: 'Number of Responses' } }
+            }
+          }
+        });
+      </script>
+
+      <p>AI use is split: 10 people use AI chatbots at least once a week, but 5 have not used one in over a year.</p>
+    </div>
+  </main>
+
+    <p> <i>Student Sample Project Website.</i></p>
+
+</body>
+</html>
